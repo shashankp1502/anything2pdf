@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Anything2PDF</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📄%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="theme-toggle-container">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">🌙</button>
+        <button class="settings-toggle" id="settingsToggle" aria-label="Settings">
+            <i class="fas fa-cog"></i>
+        </button>
+    </div>
+
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <h3>⚙️ Settings</h3>
+            <button class="settings-close" id="settingsClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="settings-section">
+            <h4>🎨 Color Theme</h4>
+            <div class="color-picker-grid">
+                <div class="color-option active" data-theme="purple" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                <div class="color-option" data-theme="blue" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                <div class="color-option" data-theme="pink" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                <div class="color-option" data-theme="green" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);"></div>
+                <div class="color-option" data-theme="orange" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                <div class="color-option" data-theme="sunset" style="background: linear-gradient(135deg, #ff6a00 0%, #ee0979 100%);"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="page-container">
+        <div class="page-card">
+            <div class="page-header">
+                <div class="icon">❓</div>
+                <h1>Frequently Asked Questions</h1>
+                <p style="color: var(--gray); margin-top: var(--spacing-sm);">Find answers to common questions</p>
+            </div>
+
+            <div class="page-content">
+                <h2>General Questions</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        What is Anything2PDF?
+                    </div>
+                    <div class="faq-answer">
+                        Anything2PDF is a free online service that allows you to convert various file formats (images, documents, spreadsheets, presentations) into PDF format quickly and securely. No software installation required!
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Is Anything2PDF really free?
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Anything2PDF is 100% free to use. There are no hidden fees, no subscription required, and no sign-up needed. You can convert unlimited files at no cost.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Do I need to create an account?
+                    </div>
+                    <div class="faq-answer">
+                        No account required! You can start converting files immediately without any registration or login.
+                    </div>
+                </div>
+
+                <h2>Supported File Formats</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        What file formats can I convert to PDF?
+                    </div>
+                    <div class="faq-answer">
+                        We support the following formats:
+                        <ul style="margin-top: 10px;">
+                            <li><strong>Images:</strong> JPG, JPEG, PNG, GIF, BMP, WebP</li>
+                            <li><strong>Documents:</strong> DOC, DOCX, TXT</li>
+                            <li><strong>Spreadsheets:</strong> XLS, XLSX</li>
+                            <li><strong>Presentations:</strong> PPT, PPTX</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Will more file formats be supported in the future?
+                    </div>
+                    <div class="faq-answer">
+                        Yes! We're constantly working to add support for more file formats. If you have a specific format you'd like to see supported, please <a href="/contact" style="color: var(--primary); text-decoration: none; font-weight: 600;">contact us</a> with your suggestion.
+                    </div>
+                </div>
+
+                <h2>File Upload & Conversion</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        What is the maximum file size I can upload?
+                    </div>
+                    <div class="faq-answer">
+                        The maximum file size is <strong>50MB</strong> per file. This limit ensures fast processing times for all users.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        How long does the conversion take?
+                    </div>
+                    <div class="faq-answer">
+                        Most conversions complete within seconds! The exact time depends on:
+                        <ul style="margin-top: 10px;">
+                            <li>File size</li>
+                            <li>File format</li>
+                            <li>Document complexity</li>
+                            <li>Server load</li>
+                        </ul>
+                        Typically, small to medium-sized files convert in 2-10 seconds.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Can I convert multiple files at once?
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Use our <strong>Batch Convert</strong> feature to upload and convert multiple files simultaneously. Simply switch to the "Batch Convert" tab on the homepage.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Why did my conversion fail?
+                    </div>
+                    <div class="faq-answer">
+                        Conversions may fail due to:
+                        <ul style="margin-top: 10px;">
+                            <li>File size exceeding 50MB limit</li>
+                            <li>Corrupted or damaged file</li>
+                            <li>Unsupported file format</li>
+                            <li>Password-protected documents</li>
+                            <li>Temporary server issues</li>
+                        </ul>
+                        If the problem persists, please <a href="/contact" style="color: var(--primary); text-decoration: none; font-weight: 600;">contact us</a> for support.
+                    </div>
+                </div>
+
+                <h2>Security & Privacy</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Is my data safe?
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely! We take security very seriously:
+                        <ul style="margin-top: 10px;">
+                            <li>All file transfers use SSL/TLS encryption</li>
+                            <li>Files are processed on secure servers</li>
+                            <li>Your files are automatically deleted after 60 minutes</li>
+                            <li>We never share your files with third parties</li>
+                            <li>No one can access your files except you</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        How long do you keep my files?
+                    </div>
+                    <div class="faq-answer">
+                        Your uploaded files and converted PDFs are <strong>automatically deleted from our servers within 60 minutes</strong> after conversion. We do not permanently store any of your files.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Can other people see my converted files?
+                    </div>
+                    <div class="faq-answer">
+                        No! Each file receives a unique, random filename that only you know. Your files are completely private and inaccessible to anyone else.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Do you collect any personal information?
+                    </div>
+                    <div class="faq-answer">
+                        We collect minimal information necessary to provide the service (like IP addresses for security). We do not collect names, emails, or any personally identifiable information unless you contact us. Read our <a href="/privacy" style="color: var(--primary); text-decoration: none; font-weight: 600;">Privacy Policy</a> for full details.
+                    </div>
+                </div>
+
+                <h2>PDF Quality & Features</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Will my PDF maintain the original formatting?
+                    </div>
+                    <div class="faq-answer">
+                        Yes! We strive to preserve:
+                        <ul style="margin-top: 10px;">
+                            <li>Original text formatting and fonts</li>
+                            <li>Images and graphics</li>
+                            <li>Colors and styles</li>
+                            <li>Document layout</li>
+                        </ul>
+                        For best results with complex documents (Word, PowerPoint, Excel), make sure LibreOffice is installed on the server for full formatting preservation.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        What happens to image quality?
+                    </div>
+                    <div class="faq-answer">
+                        We optimize images for web delivery while maintaining excellent quality (90% JPEG quality). Very large images are automatically resized to 2000x2000 pixels maximum to ensure reasonable file sizes.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Can I convert password-protected documents?
+                    </div>
+                    <div class="faq-answer">
+                        Currently, password-protected documents cannot be converted. Please remove the password protection before uploading.
+                    </div>
+                </div>
+
+                <h2>Technical Questions</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Which browsers are supported?
+                    </div>
+                    <div class="faq-answer">
+                        Anything2PDF works on all modern browsers:
+                        <ul style="margin-top: 10px;">
+                            <li>Google Chrome (recommended)</li>
+                            <li>Mozilla Firefox</li>
+                            <li>Safari</li>
+                            <li>Microsoft Edge</li>
+                            <li>Opera</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Can I use Anything2PDF on mobile devices?
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Our website is fully responsive and works perfectly on:
+                        <ul style="margin-top: 10px;">
+                            <li>Smartphones (iOS and Android)</li>
+                            <li>Tablets (iPad, Android tablets)</li>
+                            <li>All screen sizes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Do I need to install any software?
+                    </div>
+                    <div class="faq-answer">
+                        No! Anything2PDF is a web-based service. Everything happens in your browser - no downloads or installations required.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        What if I have a slow internet connection?
+                    </div>
+                    <div class="faq-answer">
+                        Our service works on all connection speeds. However, upload and download times will depend on your internet speed. For very large files, a faster connection is recommended.
+                    </div>
+                </div>
+
+                <h2>Troubleshooting</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        The upload button isn't working. What should I do?
+                    </div>
+                    <div class="faq-answer">
+                        Try these solutions:
+                        <ul style="margin-top: 10px;">
+                            <li>Refresh the page (F5 or Ctrl+R)</li>
+                            <li>Clear your browser cache and cookies</li>
+                            <li>Try a different browser</li>
+                            <li>Disable browser extensions temporarily</li>
+                            <li>Check if JavaScript is enabled</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        My download failed. How can I download the file again?
+                    </div>
+                    <div class="faq-answer">
+                        Unfortunately, once a download fails, you'll need to convert the file again. Files are only available for 60 minutes after conversion. We recommend:
+                        <ul style="margin-top: 10px;">
+                            <li>Downloading immediately after conversion</li>
+                            <li>Checking your internet connection</li>
+                            <li>Ensuring you have enough storage space</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        I'm getting a "Failed to fetch" error. What does this mean?
+                    </div>
+                    <div class="faq-answer">
+                        This error usually indicates:
+                        <ul style="margin-top: 10px;">
+                            <li>Internet connection issues</li>
+                            <li>Server maintenance (rare)</li>
+                            <li>Browser blocking the request</li>
+                            <li>Firewall or antivirus interference</li>
+                        </ul>
+                        Try refreshing the page and attempting again. If the issue persists, <a href="/contact" style="color: var(--primary); text-decoration: none; font-weight: 600;">contact us</a>.
+                    </div>
+                </div>
+
+                <h2>Business & Commercial Use</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Can I use Anything2PDF for commercial purposes?
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Anything2PDF can be used for both personal and commercial purposes, free of charge. Please review our <a href="/terms" style="color: var(--primary); text-decoration: none; font-weight: 600;">Terms of Service</a> for details.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fas fa-question-circle"></i>
+                        Is there an API available?
+                    </div>
+                    <div class="faq-answer">
+                        We're currently working on an API for developers. If you're interested in API access, please <a href="/contact" style="color: var(--primary); text-decoration: none; font-weight: 600;">contact us</a> to express your interest.
+                    </div>
+                </div>
+
+                <h2>Still Have Questions?</h2>
+                <div style="background: var(--light); padding: var(--spacing-lg); border-radius: var(--radius-lg); text-align: center; margin-top: var(--spacing-lg);">
+                    <p style="margin-bottom: var(--spacing-md); font-size: 1.1rem;">
+                        Didn't find the answer you were looking for?
+                    </p>
+                    <a href="/contact" style="display: inline-flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-md) var(--spacing-xl); background: var(--gradient-primary); color: white; text-decoration: none; border-radius: var(--radius-full); font-weight: 600; transition: all var(--transition-base);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                        <i class="fas fa-envelope"></i>
+                        Contact Support
+                    </a>
+                </div>
+
+                <a href="/" class="back-home" style="margin-top: var(--spacing-xl);">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

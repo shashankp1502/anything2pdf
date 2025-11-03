@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert any document to PDF instantly. Support for images, Word, Excel, PowerPoint and more. Free, fast, and secure.">
+    <title>Anything2PDF - Convert Any Document to PDF Instantly</title>
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📄%3C/text%3E%3C/svg%3E">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Theme Toggle & Settings -->
+    <div class="theme-toggle-container">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">🌙</button>
+        <button class="settings-toggle" id="settingsToggle" aria-label="Settings">
+            <i class="fas fa-cog"></i>
+        </button>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <h3>⚙️ Settings</h3>
+            <button class="settings-close" id="settingsClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="settings-section">
+            <h4>🎨 Color Theme</h4>
+            <div class="color-picker-grid">
+                <div class="color-option active" data-theme="purple" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                <div class="color-option" data-theme="blue" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                <div class="color-option" data-theme="pink" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                <div class="color-option" data-theme="green" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);"></div>
+                <div class="color-option" data-theme="orange" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                <div class="color-option" data-theme="sunset" style="background: linear-gradient(135deg, #ff6a00 0%, #ee0979 100%);"></div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h4>🌓 Dark Mode</h4>
+            <p style="color: var(--gray); font-size: 0.9rem; margin-top: var(--spacing-xs);">
+                Click the moon/sun icon above to toggle dark mode.
+            </p>
+        </div>
+
+        <div class="settings-section">
+            <h4>ℹ️ About</h4>
+            <p style="color: var(--gray); font-size: 0.9rem; line-height: 1.6;">
+                Anything2PDF is a free, secure, and fast PDF converter. We support all major file formats and your privacy is our priority.
+            </p>
+        </div>
+    </div>
+
+    <!-- Background Particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">📄</div>
+                <h1 class="logo-text">Anything2PDF</h1>
+            </div>
+            <p class="tagline">Convert Any Document to PDF Instantly</p>
+            <p class="subtitle">Transform your images, documents, spreadsheets, and presentations into professional PDFs in seconds. Free, secure, and lightning-fast.</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Converter Card -->
+            <div class="converter-card">
+                <!-- Tabs -->
+                <div class="converter-tabs">
+                    <button class="tab-btn active" data-tab="single">
+                        <i class="fas fa-file"></i> Single File
+                    </button>
+                    <button class="tab-btn" data-tab="batch">
+                        <i class="fas fa-layer-group"></i> Batch Convert
+                    </button>
+                </div>
+
+                <!-- Single File Tab -->
+                <div class="tab-content active" id="singleTab">
+                    <div class="converter-layout">
+                        <!-- Upload Section -->
+                        <div class="upload-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                Upload Your File
+                            </h2>
+
+                            <div class="upload-area" id="uploadArea">
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                <h3 class="upload-title">Drag & Drop Files Here</h3>
+                                <p class="upload-subtitle">or</p>
+                                <button class="browse-btn" type="button">
+                                    <i class="fas fa-folder-open"></i>
+                                    Browse Files
+                                </button>
+                                <input type="file" id="fileInput" class="file-input" 
+                                       accept=".doc,.docx,.jpg,.jpeg,.png,.gif,.bmp,.webp,.txt,.ppt,.pptx,.xls,.xlsx,.pdf">
+                            </div>
+
+                            <div class="progress-container" id="progressContainer">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progressFill"></div>
+                                </div>
+                                <div class="progress-text" id="progressText">Processing... 0%</div>
+                            </div>
+
+                            <div class="formats-container">
+                                <h4 class="formats-title">Supported Formats</h4>
+                                <div class="formats-grid">
+                                    <div class="format-badge">
+                                        <i class="far fa-file-word"></i>
+                                        <span>DOC/DOCX</span>
+                                    </div>
+                                    <div class="format-badge">
+                                        <i class="far fa-file-image"></i>
+                                        <span>JPG/PNG/GIF</span>
+                                    </div>
+                                    <div class="format-badge">
+                                        <i class="far fa-file-alt"></i>
+                                        <span>TXT</span>
+                                    </div>
+                                    <div class="format-badge">
+                                        <i class="far fa-file-powerpoint"></i>
+                                        <span>PPT/PPTX</span>
+                                    </div>
+                                    <div class="format-badge">
+                                        <i class="far fa-file-excel"></i>
+                                        <span>XLS/XLSX</span>
+                                    </div>
+                                    <div class="format-badge">
+                                        <i class="far fa-file-pdf"></i>
+                                        <span>PDF</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preview Section -->
+                        <div class="preview-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-eye"></i>
+                                File Preview
+                            </h2>
+
+                            <div class="preview-container" id="previewContainer">
+                                <div class="preview-placeholder">
+                                    <i class="far fa-file-pdf"></i>
+                                    <p>Upload a file to see preview</p>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn btn-convert" id="convertBtn" disabled>
+                                    <i class="fas fa-magic"></i>
+                                    <span>Convert to PDF</span>
+                                </button>
+                                <button class="btn btn-download" id="downloadBtn" disabled>
+                                    <i class="fas fa-download"></i>
+                                    <span>Download PDF</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batch Convert Tab -->
+                <div class="tab-content" id="batchTab">
+                    <div class="converter-layout">
+                        <div class="upload-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-layer-group"></i>
+                                Upload Multiple Files
+                            </h2>
+
+                            <div class="upload-area" id="batchUploadArea">
+                                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                <h3 class="upload-title">Drop Multiple Files Here</h3>
+                                <p class="upload-subtitle">or</p>
+                                <button class="browse-btn" type="button">
+                                    <i class="fas fa-folder-open"></i>
+                                    Browse Multiple Files
+                                </button>
+                                <input type="file" id="batchFileInput" class="file-input" multiple
+                                       accept=".doc,.docx,.jpg,.jpeg,.png,.gif,.bmp,.webp,.txt,.ppt,.pptx,.xls,.xlsx">
+                            </div>
+
+                            <div class="batch-files-list" id="batchFilesList"></div>
+                        </div>
+
+                        <div class="preview-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-tasks"></i>
+                                Batch Actions
+                            </h2>
+
+                            <div class="preview-container" style="min-height: 200px;">
+                                <div class="preview-placeholder">
+                                    <i class="fas fa-layer-group"></i>
+                                    <p id="batchStatus">No files selected</p>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn btn-convert" id="batchConvertBtn" disabled>
+                                    <i class="fas fa-magic"></i>
+                                    <span>Convert All</span>
+                                </button>
+                                <button class="btn btn-download" id="batchDownloadBtn" disabled>
+                                    <i class="fas fa-download"></i>
+                                    <span>Download All</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <div class="features-header">
+                    <h2>Why Choose Anything2PDF?</h2>
+                    <p>The most powerful and user-friendly PDF converter</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>100% Secure</h3>
+                        <p>Your files are encrypted and automatically deleted after conversion. We prioritize your privacy and security above all.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Lightning Fast</h3>
+                        <p>Convert files to PDF in seconds with our optimized cloud technology. No waiting, just instant results.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Works Everywhere</h3>
+                        <p>Perfect on desktop, tablet, and mobile. Convert files anywhere, anytime, on any device seamlessly.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <h3>Unlimited & Free</h3>
+                        <p>Convert as many files as you need. No sign-up required. No hidden fees. Always completely free.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Perfect Quality</h3>
+                        <p>Maintains original formatting, colors, and fonts. Professional-grade PDFs every single time.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3>Batch Convert</h3>
+                        <p>Convert multiple files at once! Save time with our powerful batch conversion feature.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="15000">0</div>
+                        <div class="stat-label">Files Converted</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label">File Formats</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="8000">0</div>
+                        <div class="stat-label">Happy Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Free Forever</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="/privacy" class="footer-link">Privacy Policy</a>
+                    <a href="/terms" class="footer-link">Terms of Service</a>
+                    <a href="/contact" class="footer-link">Contact Us</a>
+                    <a href="/faq" class="footer-link">FAQ</a>
+                </div>
+                <p class="copyright">© 2024 Anything2PDF.com - All rights reserved. Made with ❤️ for everyone.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span class="notification-text" id="notificationText"></span>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
